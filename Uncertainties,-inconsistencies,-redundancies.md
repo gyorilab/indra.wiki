@@ -28,9 +28,13 @@ What to do about the following example, in which the BEL corpus contained the
 following overlapping statements? Have seen similar things where statements
 regarding the family overlap those of specific genes.
 
-    Rule(u'cat_p_HGNC_SOS1_directlyIncreases_gtp_p_HGNC_KRAS', SOS1(Catalytic='active') + KRAS(GtpBound='inactive') >> SOS1(Catalytic='active') + KRAS(GtpBound='active'), kf_gef),
+    Rule(u'cat_p_HGNC_SOS1_directlyIncreases_gtp_p_HGNC_KRAS',
+         SOS1(Catalytic='active') + KRAS(GtpBound='inactive') >>
+         SOS1(Catalytic='active') + KRAS(GtpBound='active'), kf_gef),
 
-    Rule(u'cat_p_PFH_SOS_Family_directlyIncreases_gtp_p_HGNC_NRAS', SOS_Family(Catalytic='active') + NRAS(GtpBound='inactive') >> SOS_Family(Catalytic='active') + NRAS(GtpBound='active'), kf_gef),
+    Rule(u'cat_p_PFH_SOS_Family_directlyIncreases_gtp_p_HGNC_NRAS',
+         SOS_Family(Catalytic='active') + NRAS(GtpBound='inactive') >>
+         SOS_Family(Catalytic='active') + NRAS(GtpBound='active'), kf_gef),
 
 When protein families appear in BEL statements, these are currently getting
 converted into monomers in the resulting PySB model. Instead, these should
@@ -41,7 +45,8 @@ a MetaKappa inheritance-type mechanism.
 
 Histone_H3_Family has methylation at position 27 but the residue type is not specified? (it is, but it's not in the name of the modification).
 
-    proteinAbundance(MGI:Akt1,proteinModification(P,S,473)) directlyIncreases proteinAbundance(MGI:Foxo1,proteinModification(P,T,24))
+    proteinAbundance(MGI:Akt1,proteinModification(P,S,473)) directlyIncreases
+    proteinAbundance(MGI:Foxo1,proteinModification(P,T,24))
 
 In this case, it probably should be the kinase activity of the modprot abundance.  Especially because it is  "directlyIncreases", so a mechanism is being asserted.  Perhaps should detect that a phosphorylation is being referred to and require that a kinase activity on the left hand side is being specified implicitly.
 
