@@ -1,0 +1,59 @@
+# Unconverted rules from the RAS neighborhood
+
+## Kinase --> Kinase rules
+
+Could infer sites in a semi-automated way, e.g., ask the user "It says here that the kinase activity of A increases the kinase activity of B. Presumably this occurs through phosphorylation of B by A. At what site would you expect this to occur? Here are the sites that I know about:
+
+kin_p_PFH_RAF_Family_DirectlyIncreases_kin_p_HGNC_MAP2K1
+kin_p_HGNC_ARAF_DirectlyIncreases_kin_p_HGNC_MAP2K1
+kin_p_HGNC_BRAF_DirectlyIncreases_kin_p_HGNC_MAP2K1
+kin_p_HGNC_MAP3K3_DirectlyIncreases_kin_p_HGNC_MAP2K1
+kin_p_HGNC_MAP3K1_DirectlyIncreases_kin_p_HGNC_MAP2K1
+
+## Protein --> Protein Mod
+
+The AKT protein abundance should have been wrapped by a kinase activity, given that this is categorized as a direct interaction.
+
+p_PFH_AKT_Family_DirectlyIncreases_p_HGNC_RAF1_pmod_P_S_259
+
+## Activity state increases binding
+
+gtp_p_HGNC_HRAS_DirectlyIncreases_complex_p_HGNC_BCL2_p_HGNC_HRAS
+
+## Activity of a complex
+
+kin_complex_NCH_AMP_Activated_Protein_Kinase_Complex_DirectlyIncreases_p_HGNC_RAF1_pmod_P_S_259
+
+## Being in a complex stimulates activity of member of complex
+
+complex_p_HGNC_BRAF_p_HGNC_PRKCE_p_HGNC_RPS6KB2_DirectlyIncreases_kin_p_HGNC_PRKCE
+
+## Binding of A to B inhibits B's ability to phosphorylate/activate C
+
+complex_p_HGNC_PEBP1_p_HGNC_RAF1_DirectlyDecreases_kin_p_HGNC_RAF1_DirectlyIncreases_p_HGNC_MAP2K1_pmod_P_S
+complex_p_HGNC_PEBP1_p_HGNC_RAF1_DirectlyDecreases_kin_p_HGNC_RAF1_DirectlyIncreases_kin_p_HGNC_MAP2K1
+
+## Activating mutations
+
+p_HGNC_HRAS_sub_G_12_V_DirectlyIncreases_gtp_p_HGNC_HRAS
+p_HGNC_NRAS_sub_Q_61_L_DirectlyIncreases_gtp_p_HGNC_NRAS
+p_HGNC_KRAS_sub_G_13_D_DirectlyIncreases_gtp_p_HGNC_KRAS
+p_HGNC_KRAS_sub_G_12_C_DirectlyIncreases_gtp_p_HGNC_KRAS
+p_HGNC_NRAS_sub_Q_61_K_DirectlyIncreases_gtp_p_HGNC_NRAS
+p_HGNC_KRAS_sub_G_12_R_DirectlyIncreases_gtp_p_PFH_RAS_Family
+p_HGNC_BRAF_sub_V_600_E_DirectlyIncreases_kin_p_HGNC_BRAF
+
+## Translocation -> Activity
+
+tloc_p_HGNC_RASAL1_GOCCACC_GO_0005737_GOCCACC_GO_0005886_DirectlyDecreases_gtp_p_HGNC_KRAS
+tloc_p_HGNC_RASA4_GOCCACC_GO_0005737_GOCCACC_GO_0005886_DirectlyDecreases_gtp_p_HGNC_KRAS
+
+## Ambiguous mechanism!
+
+(Binding is inhibitory to the kinase in this case, but how?)
+
+p_HGNC_PEA15_DirectlyDecreases_kin_p_HGNC_MAPK1
+
+p_HGNC_RAF1_DirectlyDecreases_kin_p_HGNC_ATM
+
+p_HGNC_BRAF_pmod_P_S_43_DirectlyIncreases_gtp_p_PFH_RAS_Family_DirectlyIncreases_kin_p_HGNC_BRAF
